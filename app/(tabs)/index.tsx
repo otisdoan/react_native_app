@@ -5,9 +5,11 @@ import { HelloWave } from "@/components/HelloWave";
 import ParallaxScrollView from "@/components/ParallaxScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
-import "../../global.css";
+import { Button } from "@gluestack-ui/themed";
+import { useRouter } from "expo-router";
 
 export default function HomeScreen() {
+  const navigation = useRouter();
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
@@ -21,7 +23,7 @@ export default function HomeScreen() {
       <ThemedView style={styles.titleContainer}>
         <ThemedText type="title" className="text-red-500">
           <Text className="text-red-500">Hieu</Text>
-          Welcome Hieu!
+          Welcome Hieu1!
         </ThemedText>
         <HelloWave />
       </ThemedView>
@@ -59,6 +61,9 @@ export default function HomeScreen() {
           <ThemedText type="defaultSemiBold">app</ThemedText> to{" "}
           <ThemedText type="defaultSemiBold">app-example</ThemedText>.
         </ThemedText>
+        <Button className="bg-yellow-400">
+          <Text className="text-red-700">Login</Text>
+        </Button>
       </ThemedView>
     </ParallaxScrollView>
   );

@@ -1,43 +1,58 @@
-import { useColorScheme } from "@/hooks/useColorScheme";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider,
-} from "@react-navigation/native";
+import React, { useEffect } from "react";
+import { NativeBaseProvider } from "native-base";
+import { Provider } from "react-redux";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { NativeBaseProvider } from "native-base";
 import "react-native-reanimated";
 import "../global.css";
 
+import { store } from "../src/store/store";
+import { useAppDispatch } from "../src/store/hooks";
+import { getCurrentUser } from "../src/store/slices/authSlice";
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 
+function AppContent() {
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    // Try to get current user on app start
+    dispatch(getCurrentUser());
+  }, [dispatch]);
+
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Stack.Screen name="index" />
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="login/index" />
+      <Stack.Screen name="register/index" />
+      <Stack.Screen name="product/[slug]" />
+      <Stack.Screen name="+not-found" />
+    </Stack>
+  );
+}
+
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
   const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
   });
 
   if (!loaded) {
-    // Async font loading only occurs in development.
     return null;
   }
 
   return (
-    <GluestackUIProvider>
-      <NativeBaseProvider>
-        <ThemeProvider
-          value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-        >
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="index" />
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="+not-found" />
-          </Stack>
+    <Provider store={store}>
+      <GluestackUIProvider>
+        <NativeBaseProvider>
+          <AppContent />
           <StatusBar style="auto" />
-        </ThemeProvider>
-      </NativeBaseProvider>
-    </GluestackUIProvider>
+        </NativeBaseProvider>
+      </GluestackUIProvider>
+    </Provider>
   );
 }

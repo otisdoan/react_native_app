@@ -1,50 +1,149 @@
-# Welcome to your Expo app 👋
+# CellphoneS Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile application built with Expo for CellphoneS e-commerce platform.
 
-## Get started
+## Features
 
-1. Install dependencies
+- 📱 Cross-platform mobile app (iOS & Android)
+- 🛒 Product browsing and search
+- 🛍️ Shopping cart functionality
+- 👤 User authentication (Login/Register)
+- 📦 Order management
+- 🎨 Beautiful UI with NativeBase
+- 🔄 State management with Redux Toolkit
+- 🌐 API integration with Axios
+
+## Tech Stack
+
+- **Frontend**: React Native with Expo
+- **UI Library**: NativeBase
+- **Navigation**: React Navigation
+- **State Management**: Redux Toolkit
+- **HTTP Client**: Axios
+- **Styling**: NativeWind (Tailwind CSS for React Native)
+- **TypeScript**: For type safety
+
+## Prerequisites
+
+- Node.js (v16 or newer)
+- Expo CLI
+- iOS Simulator (for iOS development)
+- Android Studio/Emulator (for Android development)
+
+## Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <repository-url>
+   cd cellphones_app
+   ```
+
+2. **Install dependencies**
 
    ```bash
    npm install
    ```
 
-2. Start the app
+3. **Set up environment variables**
 
    ```bash
-   npx expo start
+   cp .env.example .env
+   # Edit .env file with your API endpoints
    ```
 
-In the output, you'll find options to open the app in a
+4. **Start the development server**
+   ```bash
+   npm start
+   ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Available Scripts
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- `npm start` - Start the Expo development server
+- `npm run android` - Run on Android device/emulator
+- `npm run ios` - Run on iOS device/simulator
+- `npm run web` - Run on web browser
+- `npm run lint` - Run ESLint
 
-## Get a fresh project
+## Project Structure
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+├── components/          # Reusable UI components
+│   ├── common/         # Common components
+│   ├── forms/          # Form components
+│   └── products/       # Product-related components
+├── screens/            # Screen components
+│   ├── auth/          # Authentication screens
+│   ├── home/          # Home screen
+│   ├── product/       # Product screens
+│   └── cart/          # Cart screens
+├── navigation/         # Navigation configuration
+├── store/             # Redux store and slices
+├── services/          # API service functions
+├── types/             # TypeScript type definitions
+├── utils/             # Utility functions
+└── constants/         # App constants
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Key Features Implemented
 
-## Learn more
+### Authentication
 
-To learn more about developing your project with Expo, look at the following resources:
+- User login and registration
+- JWT token management with secure storage
+- Automatic token refresh
+- User profile management
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Product Management
 
-## Join the community
+- Product listing with categories
+- Product search functionality
+- Product detail views
+- Product image galleries
 
-Join our community of developers creating universal apps.
+### Shopping Cart
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Add/remove items from cart
+- Update item quantities
+- Cart persistence
+- Checkout process
+
+### Navigation
+
+- Tab-based navigation
+- Stack navigation for detailed views
+- Deep linking support
+
+## API Integration
+
+The app integrates with the CellphoneS backend API for:
+
+- User authentication
+- Product data
+- Cart management
+- Order processing
+
+## Design System
+
+The app uses NativeBase components with custom styling to match the CellphoneS brand:
+
+- Primary color: #d70019 (CellphoneS red)
+- Clean, modern UI design
+- Responsive layout for different screen sizes
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is proprietary software for CellphoneS.
+
+## Support
+
+For technical support, please contact the development team.
